@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portrait · Wei</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"><style>:root{--bg:#DEDCD8;--ink:#141414;--soft:#5C5A56;--or:#E8541E;--card:#ECEAE6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* 頂欄：沿用舊站的橘色細條 */
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(16px,4vw,48px);background:var(--or);color:#fff}
+.logo{font:700 12px 'Unbounded',sans-serif;letter-spacing:.12em}
+.top nav{display:flex;gap:clamp(10px,2.4vw,28px);overflow-x:auto;scrollbar-width:none}
+.top nav a{font:500 12px 'Unbounded',sans-serif;letter-spacing:.06em;white-space:nowrap;opacity:.8}
+.top nav a.on,.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+/* 首頁 */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(40px,8vw,110px) clamp(16px,5vw,72px) clamp(30px,5vw,70px)}
+.kick{font:700 clamp(12px,1.2vw,15px) 'Unbounded';letter-spacing:.14em}
+.hero h1{font:700 clamp(22px,2.6vw,40px)/1.15 'Unbounded',sans-serif;letter-spacing:-.01em;margin-top:12px}
+.hero h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.intro{margin-top:26px;font-size:clamp(14px,1.2vw,17px);line-height:1.9;color:var(--soft)}
+.hero-img img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.85) brightness(1.04)}
+.sec{padding:20px clamp(16px,5vw,72px) 60px}
+.sh{font:700 clamp(18px,2.4vw,30px) 'Unbounded';text-align:center;margin-bottom:28px;letter-spacing:.02em}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px}
+.cat{position:relative;overflow:hidden;aspect-ratio:1.15;background:#000}
+.cat img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.cat:hover img{transform:scale(1.06);opacity:.55}
+.cn{position:absolute;inset:0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.cn b{font:900 clamp(18px,2vw,26px) 'Unbounded';letter-spacing:.03em}
+.cn i{font-style:normal;font-size:13px;opacity:.85}
+
+/* 分類頁 */
+.cat-hero{padding:clamp(50px,9vw,120px) clamp(16px,5vw,72px) 20px;text-align:center}
+.cat-hero h1{font:900 clamp(42px,9vw,140px)/.9 'Unbounded';letter-spacing:-.02em}
+.cat-hero p{margin-top:10px;font-weight:700;color:var(--or);letter-spacing:.3em}
+.album{padding:clamp(40px,6vw,80px) clamp(16px,6vw,120px) 10px;max-width:1400px;margin:0 auto}
+.at{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;margin-bottom:22px}
+.at h2{font:700 clamp(14px,1.6vw,20px) 'Unbounded';letter-spacing:.06em}
+/* 舊站的橘色手繪圈 */
+.at h2 span{display:inline-block;padding:6px 16px;border:1.5px solid var(--or);border-radius:50%;color:var(--or);transform:rotate(-3deg)}
+.at p{font-size:14px;color:var(--soft);line-height:1.7}
+.at em{font:500 11px 'Unbounded';font-style:normal;color:var(--soft);letter-spacing:.1em;margin-left:auto}
+
+/* 拼貼：不規則格線＋輕微錯位 */
+.collage{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(70px,9vw,130px);grid-auto-flow:dense;gap:clamp(6px,.9vw,12px)}
+.ph{grid-column:span 2;grid-row:span 2;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.ph.tall{grid-row:span 3}
+.ph.wide{grid-column:span 3}
+.ph.big{grid-column:span 3;grid-row:span 3}
+.ph.big.tall{grid-column:span 2;grid-row:span 4}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.04)}
+.collage .ph:nth-child(5n+2){transform:translateY(18px)}
+.collage .ph:nth-child(7n+4){transform:translateY(-14px)}
+
+/* 進場 */
+.reveal{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none;transition:none}}
+
+/* 燈箱 */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,14,14,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:88vh;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:12px 18px;opacity:.75}
+.lb button:hover{opacity:1}
+.lbx{top:8px;right:10px}.lbp{left:6px;top:50%;translate:0 -50%}.lbn{right:6px;top:50%;translate:0 -50%}
+
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:50px clamp(16px,5vw,72px) 34px;font:500 11px 'Unbounded';letter-spacing:.08em;color:var(--soft)}
+.foot a:hover{color:var(--or)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .collage{grid-template-columns:repeat(4,1fr)}
+  .ph.wide,.ph.big{grid-column:span 4}
+  .collage .ph:nth-child(n){transform:none}
+}
+
+.video{aspect-ratio:16/9;margin-bottom:clamp(8px,1vw,14px);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+
+.mvs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mv{position:relative;overflow:hidden;aspect-ratio:16/7;background:#000}
+.mv img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.mv span{position:absolute;left:12px;bottom:10px;color:#fff;font:700 12px 'Noto Sans TC';opacity:0;transition:opacity .3s}
+.mv:hover img{transform:scale(1.05);opacity:.7}.mv:hover span{opacity:1}
+@media (max-width:760px){.mvs{grid-template-columns:1fr}}
+
+/* 編輯模式指定的大小（覆蓋自動大小） */
+.ph.sz-s{grid-column:span 2;grid-row:span 2}
+.ph.sz-m{grid-column:span 3;grid-row:span 3}
+.ph.sz-l{grid-column:span 4;grid-row:span 4}
+.ph.sz-w{grid-column:1 / -1;grid-row:span 4}
+.ph.sz-t{grid-column:span 2;grid-row:span 4}
+@media (max-width:760px){.ph.sz-m,.ph.sz-l,.ph.sz-w{grid-column:1 / -1}}
+
+/* ---------- 相簿版型（模板） ---------- */
+/* 網格：整齊等大，4:5 */
+.collage.lay-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
+.collage.lay-grid .ph{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5;transform:none!important}
+/* 瀑布流：保留原本比例，三欄 */
+.collage.lay-masonry{display:block;columns:3 260px;column-gap:clamp(6px,.9vw,12px)}
+.collage.lay-masonry .ph{break-inside:avoid;margin-bottom:clamp(6px,.9vw,12px);transform:none!important}
+.collage.lay-masonry .ph img{height:auto}
+/* 雜誌：一張一張大圖，左右交錯 */
+.collage.lay-editorial{display:flex;flex-direction:column;gap:clamp(24px,5vw,70px)}
+.collage.lay-editorial .ph{width:68%;transform:none!important}
+.collage.lay-editorial .ph:nth-child(even){align-self:flex-end}
+.collage.lay-editorial .ph.wide,.collage.lay-editorial .ph.sz-w{width:100%}
+.collage.lay-editorial .ph img{height:auto}
+/* 膠卷：橫向捲動 */
+.collage.lay-film{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.collage.lay-film .ph{flex:none;height:clamp(260px,52vh,560px);scroll-snap-align:start;transform:none!important}
+.collage.lay-film .ph img{height:100%;width:auto}
+/* 滿版：每張佔滿寬度 */
+.collage.lay-full{display:flex;flex-direction:column;gap:10px}
+.collage.lay-full .ph{transform:none!important}.collage.lay-full .ph img{height:auto}
+@media (max-width:760px){.collage.lay-grid{grid-template-columns:1fr 1fr}.collage.lay-editorial .ph{width:100%}}
+
+/* ---------- 原版風格（舊 Squarespace 站） ---------- */
+.banner{position:relative;max-width:820px;margin:clamp(20px,4vw,48px) auto 0;padding:0 clamp(16px,4vw,32px)}
+.banner img{width:100%;aspect-ratio:16/5;object-fit:cover}
+.banner h1{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font:500 clamp(11px,1.3vw,15px) 'Unbounded';letter-spacing:.14em;color:#fff}
+.banner h1 span{display:inline-block;padding:4px 14px;border-bottom:1.5px solid var(--or);border-radius:50%}
+.banner p{text-align:center;margin-top:8px;font-size:12px;color:var(--soft);letter-spacing:.3em}
+.albums{max-width:820px;margin:0 auto}
+.collage.lay-classic{grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(18px,2.6vw,30px);gap:0}
+.collage.lay-classic .ph{grid-column:auto;grid-row:auto;transform:none!important;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.collage.lay-classic .ph:hover{z-index:2}
+/* 相簿標題三種輪替：橘色手繪圈（預設）、置中黑字、白字壓在照片上 */
+.album.t1 .at{justify-content:center}
+.album.t1 .at h2 span{border:0;color:var(--ink);transform:none;padding:0;font-size:clamp(15px,1.8vw,22px);letter-spacing:.12em;text-transform:uppercase}
+.album.t2{position:relative}
+.album.t2 .at{position:absolute;left:0;right:0;z-index:3;justify-content:center;pointer-events:none;margin-top:clamp(70px,10vw,130px)}
+.album.t2 .at h2 span{border:0;color:#fff;transform:none;text-shadow:0 1px 12px rgba(0,0,0,.5);font-size:clamp(14px,1.8vw,22px);letter-spacing:.12em;text-transform:uppercase}
+.album.t2 .at p,.album.t2 .at em{display:none}
+.editing .album.t2 .at{pointer-events:auto}
+@media (max-width:760px){.collage.lay-classic{grid-auto-rows:16px}}
+
+/* ---------- 相簿標題：自由樣式 ---------- */
+.at h2 .tt{display:inline-block;transform:none;border:0;padding:0;letter-spacing:.06em;line-height:1.2}
+.at h2 .tt.case-upper{text-transform:uppercase;letter-spacing:.12em}
+.at h2 .tt.deco-oval{border:1.5px solid currentColor;border-radius:50%;padding:6px 16px;transform:rotate(-3deg)}
+.at h2 .tt.deco-underline{border-bottom:2px solid var(--or);padding-bottom:4px}
+.at h2 .tt.deco-box{background:var(--ink);padding:6px 14px;border-radius:4px}
+.at h2 .tt.deco-pill{border:1.5px solid currentColor;border-radius:99px;padding:5px 16px}
+.album.al-center .at{justify-content:center}
+.album.al-right .at{justify-content:flex-end}
+.album.al-right .at em{margin-left:16px}
+.album.t2 .at h2 .tt{text-shadow:0 1px 12px rgba(0,0,0,.45)}
+</style></head><body class=""><header class="top"><a class="logo" href="index.html">WEI&nbsp;·&nbsp;PORTFOLIO</a><nav><a href="street.html" class="">STREET</a><a href="stage.html" class="">Stage</a><a href="sport.html" class="">Sport</a><a href="portrait.html" class="on">Portrait</a><a href="music-video.html" class="">Music Video</a></nav></header><section class="banner"><img src="img/0e3c73991e14b303_2000.jpg" alt=""><h1><span><span data-title="04 Portrait｜人像">PORTRAIT</span> PHOTOGRAPHY</span></h1><p>人像</p></section><div class="albums" data-sort="albums" data-cat="04 Portrait｜人像"><section class="album al-left" id="portrait-2" data-album="04 Portrait｜人像/Portrait 2" data-tstyle="{&quot;deco&quot;: &quot;none&quot;, &quot;color&quot;: &quot;ink&quot;, &quot;size&quot;: &quot;m&quot;, &quot;font&quot;: &quot;wide&quot;, &quot;case&quot;: &quot;upper&quot;, &quot;pos&quot;: &quot;left&quot;}"><div class="at reveal"><h2><span class="tt deco-none case-upper" style="color:#141414;font-size:clamp(15px,1.8vw,22px);font-family:'Unbounded',sans-serif" data-title="04 Portrait｜人像/Portrait 2">Portrait 2</span></h2><em>2 photos</em></div><div class="collage lay-classic" data-sort="photos" data-album="04 Portrait｜人像/Portrait 2" data-layout="classic"><figure data-slot="1,6,4,7" style="grid-column:1 / span 6;grid-row:4 / span 7" class="ph tall big reveal" data-rel="04 Portrait｜人像/Portrait 2/_A649535.jpg"><img src="img/0e3c73991e14b303_700.jpg" data-big="img/0e3c73991e14b303_2000.jpg" loading="lazy" width="466" height="700" alt=""></figure><figure data-slot="5,8,1,9" style="grid-column:5 / span 8;grid-row:1 / span 9" class="ph wide  reveal" data-rel="04 Portrait｜人像/Portrait 2/_A649512.jpg"><img src="img/84721584096fcec7_700.jpg" data-big="img/84721584096fcec7_2000.jpg" loading="lazy" width="700" height="466" alt=""></figure></div></section><section class="album al-left" id="portrait-3" data-album="04 Portrait｜人像/Portrait 3" data-tstyle="{&quot;deco&quot;: &quot;none&quot;, &quot;color&quot;: &quot;ink&quot;, &quot;size&quot;: &quot;m&quot;, &quot;font&quot;: &quot;wide&quot;, &quot;case&quot;: &quot;upper&quot;, &quot;pos&quot;: &quot;left&quot;}"><div class="at reveal"><h2><span class="tt deco-none case-upper" style="color:#141414;font-size:clamp(15px,1.8vw,22px);font-family:'Unbounded',sans-serif" data-title="04 Portrait｜人像/Portrait 3">Portrait 3</span></h2><em>1 photos</em></div><div class="collage lay-classic" data-sort="photos" data-album="04 Portrait｜人像/Portrait 3" data-layout="classic"><figure data-slot="3,8,1,10" style="grid-column:3 / span 8;grid-row:1 / span 10" class="ph wide big reveal" data-rel="04 Portrait｜人像/Portrait 3/_A648713.jpg"><img src="img/8b0cc27c772db3c7_700.jpg" data-big="img/8b0cc27c772db3c7_2000.jpg" loading="lazy" width="700" height="466" alt=""></figure></div></section><section class="album al-left" id="portrait-4" data-album="04 Portrait｜人像/Portrait 4" data-tstyle="{&quot;deco&quot;: &quot;none&quot;, &quot;color&quot;: &quot;ink&quot;, &quot;size&quot;: &quot;m&quot;, &quot;font&quot;: &quot;wide&quot;, &quot;case&quot;: &quot;upper&quot;, &quot;pos&quot;: &quot;left&quot;}"><div class="at reveal"><h2><span class="tt deco-none case-upper" style="color:#141414;font-size:clamp(15px,1.8vw,22px);font-family:'Unbounded',sans-serif" data-title="04 Portrait｜人像/Portrait 4">Portrait 4</span></h2><em>2 photos</em></div><div class="collage lay-classic" data-sort="photos" data-album="04 Portrait｜人像/Portrait 4" data-layout="classic"><figure data-slot="1,6,4,7" style="grid-column:1 / span 6;grid-row:4 / span 7" class="ph wide big reveal" data-rel="04 Portrait｜人像/Portrait 4/_A640484.jpg"><img src="img/6211624a9631aa66_700.jpg" data-big="img/6211624a9631aa66_2000.jpg" loading="lazy" width="700" height="466" alt=""></figure><figure data-slot="5,8,1,9" style="grid-column:5 / span 8;grid-row:1 / span 9" class="ph wide  reveal" data-rel="04 Portrait｜人像/Portrait 4/_A640524.jpg"><img src="img/506651eb9e55e672_700.jpg" data-big="img/506651eb9e55e672_2000.jpg" loading="lazy" width="700" height="466" alt=""></figure></div></section><section class="album al-left" id="lala" data-album="04 Portrait｜人像/@lala" data-tstyle="{&quot;deco&quot;: &quot;oval&quot;, &quot;color&quot;: &quot;orange&quot;, &quot;size&quot;: &quot;m&quot;, &quot;font&quot;: &quot;wide&quot;, &quot;case&quot;: &quot;none&quot;, &quot;pos&quot;: &quot;left&quot;}"><div class="at reveal"><h2><span class="tt deco-oval case-none" style="color:#E8541E;font-size:clamp(15px,1.8vw,22px);font-family:'Unbounded',sans-serif" data-title="04 Portrait｜人像/@lala">@lala</span></h2><em>2 photos</em></div><div class="collage lay-classic" data-sort="photos" data-album="04 Portrait｜人像/@lala" data-layout="classic"><figure data-slot="2,7,1,8" style="grid-column:2 / span 7;grid-row:1 / span 8" class="ph tall big reveal" data-rel="04 Portrait｜人像/@lala/_A644262.jpg"><img src="img/a0471e53228c7a96_700.jpg" data-big="img/a0471e53228c7a96_2000.jpg" loading="lazy" width="466" height="700" alt=""></figure><figure data-slot="7,6,5,8" style="grid-column:7 / span 6;grid-row:5 / span 8" class="ph tall  reveal" data-rel="04 Portrait｜人像/@lala/_A644796.jpg"><img src="img/b22c18778fea507c_700.jpg" data-big="img/b22c18778fea507c_2000.jpg" loading="lazy" width="466" height="700" alt=""></figure></div></section></div>
+<footer class="foot"><span>© 2026 李佑崴 Wei</span><a href="https://www.instagram.com/wei_8_27/" target="_blank" rel="noopener">Instagram @wei_8_27</a></footer>
+<div class="lb" id="lb"><img id="lbimg" alt=""><button class="lbx" aria-label="關閉">×</button><button class="lbp" aria-label="上一張">‹</button><button class="lbn" aria-label="下一張">›</button></div>
+<script>
+const imgs=[...document.querySelectorAll('[data-big]')];let i=0;const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
+function show(k){i=(k+imgs.length)%imgs.length;li.src=imgs[i].dataset.big;lb.classList.add('on')}
+if(!document.body.classList.contains('editing'))imgs.forEach((el,k)=>el.addEventListener('click',()=>show(k)));
+lb.querySelector('.lbx').onclick=()=>lb.classList.remove('on');lb.querySelector('.lbp').onclick=e=>{e.stopPropagation();show(i-1)};lb.querySelector('.lbn').onclick=e=>{e.stopPropagation();show(i+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
